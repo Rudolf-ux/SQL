@@ -1,0 +1,66 @@
+create table Countries(
+	id INTEGER generated always as identity primary key,
+	name VARCHAR (50) not null unique
+)
+
+create table Authors (
+	id INTEGER generated always as identity primary key,
+	name VARCHAR(255) not null check(name<>''),	
+	surname VARCHAR(255) not null check(surname<>''),
+	countryId integer not null,
+	foreign key(countryID) references Countries(ID)
+);
+
+create table Shops(
+	id INTEGER generated always as identity primary key,
+	name VARCHAR(255) not null check(name<>''),
+	countryID integer not null,
+	foreign key(countryID) references Countries(ID)
+)
+
+create table Themes(
+	id INTEGER generated always as identity primary key,
+	name VARCHAR(100) not null check(name<>'') unique
+)
+
+
+create table Books (
+	id INTEGER generated always as identity primary key,
+	name VARCHAR(255) not null check(name<>''),	
+	pages INTEGER not null check (pages > 0),
+	price DECIMAL(19,2) not null check (pages >= 0),
+	publishDate date not null CHECK (PublishDate <= CURRENT_DATE),
+	AuthorId INTEGER not null,
+	foreign key (AuthorID) references Authors(ID), 
+	ThemeID INTEGER not null, 
+	foreign key(ThemeID) references Themes(ID)
+);
+
+create table Sales (
+	id INTEGER generated always as identity primary key,
+	price DECIMAL(19,2) not null check(price >= 0),
+	quantity INTEGER not null check (quantity > 0),
+	saleDate date not null default current_date check (saleDate <= current_date),
+	bookID integer not null,
+	foreign key (bookID) references Books(ID),
+	shopID integer not null,
+	foreign key (shopID) references Shops(ID)
+)
+
+insert into themes (name) values ('Фантастика'), ('Ужасы')
+
+insert into countries (name) values ('Polsha'), ('Germany')
+
+insert into authors (name, surname, countryID) values ('Джоан', 'Роулинг', 1), ('Стивен','Кинг', 2)
+
+insert into shops (name, countryid) values ('Мир книнг','1'),('Книжный','2')
+
+insert into Books (name, pages, price, publishdate, authorid, themeid) values ('Гарри Потер', 300, 3000, '20-01-2001', 4, 1), ('Оно', 450, 3700, '11-05-2005', 5, 2)
+
+insert into sales (price, quantity, saledate, bookid, shopid) values (6000, 2, '21-05-2005', 18, 1), (11100, 2, '25-07-2010', 19, 2)
+
+select * from books where pages > 500 and pages < 650 
+
+select * from books where name LIKE'A%'or name LIKE'3%'
+
+select * from books 
